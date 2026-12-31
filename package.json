@@ -1,0 +1,28 @@
+{
+  "name": "curhat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Curhat - diary online (PWA)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "migrate:encrypt": "node scripts/encrypt-existing-notes.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=18.11"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "sequelize": "^6.37.8",
+    "pg": "^8.23.1",
+    "pg-hstore": "^2.3.4",
+    "sqlite3": "^6.0.1",
+    "bcryptjs": "^3.0.3",
+    "jsonwebtoken": "^9.0.3",
+    "cookie-parser": "^1.4.7",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "dotenv": "^18.0.10"
+  }
+}

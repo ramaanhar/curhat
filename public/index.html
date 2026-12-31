@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5b4b8a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Curhat">
+  <title>Curhat</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <section id="login" class="screen center" hidden>
+    <form id="login-form" class="card">
+      <h1>Curhat</h1>
+      <p class="muted">Diary online-mu</p>
+      <label>Username <input name="username" autocomplete="username" autocapitalize="none" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="error" role="alert"></p>
+      <button class="primary">Masuk</button>
+    </form>
+  </section>
+
+  <section id="home" class="screen" hidden>
+    <header>
+      <h1>Curhat</h1>
+      <button id="open-settings" class="ghost">Pengaturan</button>
+      <button id="logout" class="ghost">Logout</button>
+    </header>
+    <main>
+      <ul id="note-list"></ul>
+      <p id="empty" class="muted" hidden>Belum ada catatan. Ketuk + untuk mulai curhat.</p>
+    </main>
+    <button id="new-note" class="fab" aria-label="Buat catatan">+</button>
+  </section>
+
+  <section id="view" class="screen" hidden>
+    <header>
+      <button id="view-back" class="ghost">← Kembali</button>
+      <span class="grow"></span>
+      <button id="view-edit" class="ghost">Edit</button>
+    </header>
+    <main>
+      <article id="view-article" title="Klik dua kali untuk mengedit">
+        <time id="view-date" class="muted"></time>
+        <h2 id="view-title"></h2>
+        <div id="view-content"></div>
+      </article>
+    </main>
+  </section>
+
+  <section id="editor" class="screen" hidden>
+    <header>
+      <button id="editor-close" class="ghost">✕ Tutup</button>
+      <span class="grow"></span>
+      <button id="editor-save" class="ghost">Simpan</button>
+    </header>
+    <main>
+      <form id="editor-form">
+        <label>Tanggal <input type="date" name="date" required></label>
+        <label>Judul (opsional) <input name="title" maxlength="150"></label>
+        <label class="fill">Isi <textarea name="content" maxlength="50000" placeholder="Ceritakan harimu..."></textarea></label>
+        <p class="error" role="alert"></p>
+      </form>
+    </main>
+  </section>
+
+  <section id="settings" class="screen" hidden>
+    <header>
+      <button id="settings-back" class="ghost">← Kembali</button>
+      <span class="grow"></span>
+    </header>
+    <main>
+      <form id="password-form" class="card">
+        <h2>Ganti password</h2>
+        <label>Password lama <input name="currentPassword" type="password" autocomplete="current-password" required></label>
+        <label>Password baru <input name="newPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Ulangi password baru <input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+        <p class="error" role="alert"></p>
+        <button class="primary">Simpan password</button>
+      </form>
+    </main>
+  </section>
+
+  <dialog id="confirm">
+    <p id="confirm-text"></p>
+    <div id="confirm-actions" class="actions"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
