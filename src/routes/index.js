@@ -1,6 +1,7 @@
 const router = require('express').Router();
 const { rateLimit } = require('express-rate-limit');
 const auth = require('../controllers/authController');
+const health = require('../controllers/healthController');
 const notes = require('../controllers/noteController');
 const validations = require('../validations');
 const { requireAuth } = require('../middlewares/auth');
@@ -22,6 +23,9 @@ const passwordLimiter = rateLimit({
 // Express 4 tidak menangkap error dari async handler
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const guard = wrap(requireAuth);
+
+router.get('/health/live', health.live);
+router.get('/health', wrap(health.ready));
 
 router.post('/auth/login', loginLimiter, validations.login, wrap(auth.login));
 router.post('/auth/logout', auth.logout);

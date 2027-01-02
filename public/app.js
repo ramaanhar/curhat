@@ -1,7 +1,7 @@
 'use strict';
 
 const $ = (sel) => document.querySelector(sel);
-const screens = ['login', 'home', 'view', 'settings', 'editor'];
+const screens = ['boot', 'login', 'home', 'view', 'settings', 'editor'];
 const editorForm = $('#editor-form');
 const passwordForm = $('#password-form');
 
@@ -298,7 +298,45 @@ window.addEventListener('beforeunload', (event) => {
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 
-(async () => {
+// ---------- kesiapan server & database ----------
+// Server (Render) dan database (Neon) paket gratis bisa tidur; tunggu keduanya bangun.
+const BOOT_LIMIT_MS = 120000;
+const REQUEST_TIMEOUT_MS = 15000;
+const RETRY_DELAY_MS = 3000;
+
+async function checkHealth() {
+  try {
+    const res = await fetch('/api/health', { cache: 'no-store', signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.status === 'ok') return 'ok';
+    return data?.database === 'down' ? 'database' : 'server';
+  } catch {
+    return 'server';
+  }
+}
+
+async function waitUntilReady() {
+  const deadline = Date.now() + BOOT_LIMIT_MS;
+  while (Date.now() < deadline) {
+    const status = await checkHealth();
+    if (status === 'ok') return true;
+    $('#boot-text').textContent = status === 'database'
+      ? 'Server aktif. Menunggu database...'
+      : 'Membangunkan server, bisa sekitar 1 menit...';
+    await new Promise((resolve) => { setTimeout(resolve, RETRY_DELAY_MS); });
+  }
+  return false;
+}
+
+async function boot() {
+  show('boot');
+  $('#boot-retry').hidden = true;
+  $('#boot-text').textContent = 'Menyambungkan ke server...';
+  if (!(await waitUntilReady())) {
+    $('#boot-text').textContent = 'Server belum bisa dihubungi. Periksa koneksi internet, lalu coba lagi.';
+    $('#boot-retry').hidden = false;
+    return;
+  }
   try {
     await api('/auth/me');
     await showHome();
@@ -306,4 +344,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').cat
     showLogin();
     if (err.status !== 401) toast(err.message);
   }
-})();
+}
+
+$('#boot-retry').onclick = boot;
+boot();

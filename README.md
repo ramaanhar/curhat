@@ -32,6 +32,12 @@ Ini melindungi dari kebocoran database/backup, bukan dari orang yang menguasai s
 
 Upgrade dari versi lama: backup database, isi `ENCRYPTION_KEY`, matikan aplikasi, lalu `npm run migrate:encrypt`.
 
+## Health check
+- `GET /api/health/live`: server hidup (tanpa database). Pakai ini untuk Health Check Path di Render.
+- `GET /api/health`: server dan database siap (200) atau database belum siap (503).
+
+Jangan arahkan monitor berkala ke `/api/health`: Neon jadi tidak pernah tidur dan jatah compute gratis cepat habis.
+
 ## Struktur
     src/  config, models, repositories, controllers, validations, routes, middlewares, utils
     scripts/  migrasi enkripsi

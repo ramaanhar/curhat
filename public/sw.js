@@ -1,5 +1,5 @@
 // Hanya meng-cache kerangka aplikasi. Data /api (isi diary) tidak pernah disimpan di cache.
-const CACHE = 'curhat-v2';
+const CACHE = 'curhat-v3';
 const ASSETS = ['/', '/styles.css', '/app.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
